@@ -68,7 +68,7 @@ function loadKey(){var v=null;try{v=sessionStorage.getItem(KEY)||localStorage.ge
   if(Date.now()-v.t>TTL){clearKey();return null}return b64(v.k)}
 function clearKey(){try{sessionStorage.removeItem(KEY);localStorage.removeItem(KEY)}catch(e){}}
 async function parts(n,name){var a=[];for(var i=0;i<n;i++)a.push(get(name+"-"+i+".txt"));return (await Promise.all(a)).map(function(x){return x.trim()}).join("")}
-async function open(raw,ok){var t=await Promise.all([parts(22,"core"),parts(6,"data")]);var html=await dec(raw,t[0]),data=await dec(raw,t[1]);if(ok)ok();
+async function open(raw,ok){var t=await Promise.all([parts(22,"core"),parts(7,"data")]);var html=await dec(raw,t[0]),data=await dec(raw,t[1]);if(ok)ok();
   var inj="<script>window.__EMB="+data.replace(/</g,"\\u003c")+"<\/script>";html=html.replace("<head>","<head>"+inj);
   document.open();document.write(html);document.close()}
 function form(msg){$("boot").style.display="none";$("f").style.display="block";if(msg)$("e").textContent=msg;setTimeout(function(){$("p").focus()},50)}
